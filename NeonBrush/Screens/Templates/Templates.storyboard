@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24506" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_3" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24504"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="collection view cell content view" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Templates View Controller-->
+        <scene sceneID="s0d-6b-0kx">
+            <objects>
+                <viewController storyboardIdentifier="TemplatesViewController" id="Y6W-OH-hqX" customClass="TemplatesViewController" customModule="NeonBrush" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="5EZ-qb-Rvc">
+                        <rect key="frame" x="0.0" y="0.0" width="402" height="874"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="L74-I4-OAk">
+                                <rect key="frame" x="109" y="839" width="184" height="25"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="25" id="HTa-Br-AL1"/>
+                                </constraints>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="tinted" title="Vẽ Mới (Trang Trắng)"/>
+                                <connections>
+                                    <action selector="newDrawingButtonTapped:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="lyK-VQ-IF8"/>
+                                </connections>
+                            </button>
+                            <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="T6t-XX-Hgp">
+                                <rect key="frame" x="16" y="125" width="370" height="32"/>
+                                <segments>
+                                    <segment title="All"/>
+                                    <segment title="Xmas"/>
+                                    <segment title="Halloween"/>
+                                    <segment title="Cartoon"/>
+                                </segments>
+                                <connections>
+                                    <action selector="categoryChanged:" destination="Y6W-OH-hqX" eventType="valueChanged" id="Gw6-bg-Gl8"/>
+                                </connections>
+                            </segmentedControl>
+                            <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="AAv-BY-1kT">
+                                <rect key="frame" x="0.0" y="157" width="402" height="649"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <collectionViewFlowLayout key="collectionViewLayout" automaticEstimatedItemSize="YES" minimumLineSpacing="10" minimumInteritemSpacing="10" id="r2h-Si-il8">
+                                    <size key="itemSize" width="159" height="223"/>
+                                    <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                                    <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                                    <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
+                                </collectionViewFlowLayout>
+                                <cells>
+                                    <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="TemplateCell" id="YkN-3B-jF3">
+                                        <rect key="frame" x="0.0" y="0.0" width="159" height="223"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        <collectionViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" id="v9B-Af-ahy">
+                                            <rect key="frame" x="0.0" y="0.0" width="159" height="223"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" tag="100" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="UDF-Kl-ogd">
+                                                    <rect key="frame" x="0.0" y="0.0" width="159" height="223"/>
+                                                </imageView>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstAttribute="trailing" secondItem="UDF-Kl-ogd" secondAttribute="trailing" id="EHs-GA-vzq"/>
+                                                <constraint firstItem="UDF-Kl-ogd" firstAttribute="leading" secondItem="v9B-Af-ahy" secondAttribute="leading" id="PIJ-As-Tmp"/>
+                                                <constraint firstItem="UDF-Kl-ogd" firstAttribute="top" secondItem="v9B-Af-ahy" secondAttribute="top" id="cEg-x7-YGs"/>
+                                                <constraint firstAttribute="bottom" secondItem="UDF-Kl-ogd" secondAttribute="bottom" id="qwq-2y-7Kr"/>
+                                            </constraints>
+                                        </collectionViewCellContentView>
+                                        <size key="customSize" width="159" height="223"/>
+                                    </collectionViewCell>
+                                </cells>
+                                <connections>
+                                    <outlet property="dataSource" destination="Y6W-OH-hqX" id="j6c-WA-rMU"/>
+                                    <outlet property="delegate" destination="Y6W-OH-hqX" id="N4Y-9j-e6O"/>
+                                </connections>
+                            </collectionView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="vDu-zF-Fre"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="T6t-XX-Hgp" firstAttribute="top" secondItem="vDu-zF-Fre" secondAttribute="top" constant="1" id="AsR-BT-d7j"/>
+                            <constraint firstItem="vDu-zF-Fre" firstAttribute="trailing" secondItem="T6t-XX-Hgp" secondAttribute="trailing" constant="16" id="Jm2-ii-k5Z"/>
+                            <constraint firstItem="AAv-BY-1kT" firstAttribute="trailing" secondItem="vDu-zF-Fre" secondAttribute="trailing" id="Nxn-n3-1Zk"/>
+                            <constraint firstItem="AAv-BY-1kT" firstAttribute="top" secondItem="T6t-XX-Hgp" secondAttribute="bottom" constant="1" id="R1P-bd-JiD"/>
+                            <constraint firstItem="L74-I4-OAk" firstAttribute="centerX" secondItem="5EZ-qb-Rvc" secondAttribute="centerX" id="V2H-PO-GK2"/>
+                            <constraint firstItem="T6t-XX-Hgp" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" constant="16" id="fDt-AV-DPa"/>
+                            <constraint firstItem="AAv-BY-1kT" firstAttribute="bottom" secondItem="vDu-zF-Fre" secondAttribute="bottom" id="mii-XC-c3h"/>
+                            <constraint firstAttribute="bottom" secondItem="L74-I4-OAk" secondAttribute="bottom" constant="10" id="r55-uC-8b1"/>
+                            <constraint firstItem="AAv-BY-1kT" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" id="wss-i4-M97"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="categorySegment" destination="T6t-XX-Hgp" id="ESu-EZ-VR2"/>
+                        <outlet property="collectionView" destination="AAv-BY-1kT" id="egf-Nn-Pgr"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Ief-a0-LHa" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="139.69465648854961" y="91.549295774647888"/>
+        </scene>
+    </scenes>
+    <resources>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

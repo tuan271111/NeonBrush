@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24506" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24504"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Drawing Settings View Controller-->
+        <scene sceneID="s0d-6b-0kx">
+            <objects>
+                <viewController storyboardIdentifier="DrawingSettingsViewController" id="Y6W-OH-hqX" customClass="DrawingSettingsViewController" customModule="NeonBrush" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="5EZ-qb-Rvc">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <!-- Container View - Dark Theme -->
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Kk9-1N-RF5">
+                                <rect key="frame" x="16" y="59" width="220" height="170"/>
+                                <subviews>
+                                    <!-- Music Row -->
+                                    <imageView contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ic_music" translatesAutoresizingMaskIntoConstraints="NO" id="musicIcon">
+                                        <rect key="frame" x="16" y="16" width="24" height="24"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="24" id="musicIconW"/>
+                                            <constraint firstAttribute="height" constant="24" id="musicIconH"/>
+                                        </constraints>
+                                    </imageView>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Music" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="musicLabel">
+                                        <rect key="frame" x="52" y="18" width="50" height="20"/>
+                                        <fontDescription key="fontDescription" type="system" weight="medium" pointSize="16"/>
+                                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <button opaque="NO" contentMode="scaleAspectFit" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="musicToggleBtn">
+                                        <rect key="frame" x="153" y="14" width="51" height="31"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="51" id="musicToggleW"/>
+                                            <constraint firstAttribute="height" constant="31" id="musicToggleH"/>
+                                        </constraints>
+                                        <state key="normal" image="toggle_on"/>
+                                        <connections>
+                                            <action selector="musicToggleTapped:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="musicToggleAction"/>
+                                        </connections>
+                                    </button>
+                                    
+                                    <!-- Divider 1 - White -->
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="divider1">
+                                        <rect key="frame" x="16" y="56" width="188" height="1"/>
+                                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="1" id="div1H"/>
+                                        </constraints>
+                                    </view>
+                                    
+                                    <!-- Sound Row -->
+                                    <imageView contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ic_sound" translatesAutoresizingMaskIntoConstraints="NO" id="soundIcon">
+                                        <rect key="frame" x="16" y="73" width="24" height="24"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="24" id="soundIconW"/>
+                                            <constraint firstAttribute="height" constant="24" id="soundIconH"/>
+                                        </constraints>
+                                    </imageView>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Sound" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="soundLabel">
+                                        <rect key="frame" x="52" y="75" width="52" height="20"/>
+                                        <fontDescription key="fontDescription" type="system" weight="medium" pointSize="16"/>
+                                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <button opaque="NO" contentMode="scaleAspectFit" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="soundToggleBtn">
+                                        <rect key="frame" x="153" y="70" width="51" height="31"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="51" id="soundToggleW"/>
+                                            <constraint firstAttribute="height" constant="31" id="soundToggleH"/>
+                                        </constraints>
+                                        <state key="normal" image="toggle_on"/>
+                                        <connections>
+                                            <action selector="soundToggleTapped:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="soundToggleAction"/>
+                                        </connections>
+                                    </button>
+                                    
+                                    <!-- Divider 2 - White -->
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="divider2">
+                                        <rect key="frame" x="16" y="113" width="188" height="1"/>
+                                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="1" id="div2H"/>
+                                        </constraints>
+                                    </view>
+                                    
+                                    <!-- Exit Drawing Row -->
+                                    <imageView contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ic_exit" translatesAutoresizingMaskIntoConstraints="NO" id="exitIcon">
+                                        <rect key="frame" x="16" y="130" width="24" height="24"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="24" id="exitIconW"/>
+                                            <constraint firstAttribute="height" constant="24" id="exitIconH"/>
+                                        </constraints>
+                                    </imageView>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="exitBtn">
+                                        <rect key="frame" x="52" y="126" width="152" height="32"/>
+                                        <fontDescription key="fontDescription" type="system" weight="medium" pointSize="16"/>
+                                        <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <state key="normal" title="Exit Drawing"/>
+                                        <connections>
+                                            <action selector="exitDrawingButtonTapped:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="exitAction"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                                <color key="backgroundColor" red="0.08" green="0.06" blue="0.18" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <constraints>
+                                    <!-- Container size -->
+                                    <constraint firstAttribute="width" constant="220" id="containerW"/>
+                                    
+                                    <!-- Music Row -->
+                                    <constraint firstItem="musicIcon" firstAttribute="leading" secondItem="Kk9-1N-RF5" secondAttribute="leading" constant="16" id="musicIconL"/>
+                                    <constraint firstItem="musicIcon" firstAttribute="top" secondItem="Kk9-1N-RF5" secondAttribute="top" constant="16" id="musicIconT"/>
+                                    <constraint firstItem="musicLabel" firstAttribute="leading" secondItem="musicIcon" secondAttribute="trailing" constant="12" id="musicLabelL"/>
+                                    <constraint firstItem="musicLabel" firstAttribute="centerY" secondItem="musicIcon" secondAttribute="centerY" id="musicLabelY"/>
+                                    <constraint firstItem="musicToggleBtn" firstAttribute="trailing" secondItem="Kk9-1N-RF5" secondAttribute="trailing" constant="-16" id="musicToggleT"/>
+                                    <constraint firstItem="musicToggleBtn" firstAttribute="centerY" secondItem="musicIcon" secondAttribute="centerY" id="musicToggleY"/>
+                                    
+                                    <!-- Divider 1 -->
+                                    <constraint firstItem="divider1" firstAttribute="leading" secondItem="Kk9-1N-RF5" secondAttribute="leading" constant="16" id="div1L"/>
+                                    <constraint firstItem="divider1" firstAttribute="trailing" secondItem="Kk9-1N-RF5" secondAttribute="trailing" constant="-16" id="div1T"/>
+                                    <constraint firstItem="divider1" firstAttribute="top" secondItem="musicIcon" secondAttribute="bottom" constant="16" id="div1Top"/>
+                                    
+                                    <!-- Sound Row -->
+                                    <constraint firstItem="soundIcon" firstAttribute="leading" secondItem="Kk9-1N-RF5" secondAttribute="leading" constant="16" id="soundIconL"/>
+                                    <constraint firstItem="soundIcon" firstAttribute="top" secondItem="divider1" secondAttribute="bottom" constant="16" id="soundIconT"/>
+                                    <constraint firstItem="soundLabel" firstAttribute="leading" secondItem="soundIcon" secondAttribute="trailing" constant="12" id="soundLabelL"/>
+                                    <constraint firstItem="soundLabel" firstAttribute="centerY" secondItem="soundIcon" secondAttribute="centerY" id="soundLabelY"/>
+                                    <constraint firstItem="soundToggleBtn" firstAttribute="trailing" secondItem="Kk9-1N-RF5" secondAttribute="trailing" constant="-16" id="soundToggleT"/>
+                                    <constraint firstItem="soundToggleBtn" firstAttribute="centerY" secondItem="soundIcon" secondAttribute="centerY" id="soundToggleY"/>
+                                    
+                                    <!-- Divider 2 -->
+                                    <constraint firstItem="divider2" firstAttribute="leading" secondItem="Kk9-1N-RF5" secondAttribute="leading" constant="16" id="div2L"/>
+                                    <constraint firstItem="divider2" firstAttribute="trailing" secondItem="Kk9-1N-RF5" secondAttribute="trailing" constant="-16" id="div2T"/>
+                                    <constraint firstItem="divider2" firstAttribute="top" secondItem="soundIcon" secondAttribute="bottom" constant="16" id="div2Top"/>
+                                    
+                                    <!-- Exit Row -->
+                                    <constraint firstItem="exitIcon" firstAttribute="leading" secondItem="Kk9-1N-RF5" secondAttribute="leading" constant="16" id="exitIconL"/>
+                                    <constraint firstItem="exitIcon" firstAttribute="top" secondItem="divider2" secondAttribute="bottom" constant="16" id="exitIconT"/>
+                                    <constraint firstItem="exitBtn" firstAttribute="leading" secondItem="exitIcon" secondAttribute="trailing" constant="12" id="exitBtnL"/>
+                                    <constraint firstItem="exitBtn" firstAttribute="centerY" secondItem="exitIcon" secondAttribute="centerY" id="exitBtnY"/>
+                                    <constraint firstItem="exitBtn" firstAttribute="trailing" secondItem="Kk9-1N-RF5" secondAttribute="trailing" constant="-16" id="exitBtnT"/>
+                                    <constraint firstAttribute="bottom" secondItem="exitIcon" secondAttribute="bottom" constant="16" id="containerB"/>
+                                </constraints>
+                            </view>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="vDu-zF-Fre"/>
+                        <color key="backgroundColor" red="0" green="0" blue="0" alpha="0.5" colorSpace="custom" customColorSpace="sRGB"/>
+                        <constraints>
+                            <constraint firstItem="Kk9-1N-RF5" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" constant="16" id="containerL"/>
+                            <constraint firstItem="Kk9-1N-RF5" firstAttribute="top" secondItem="vDu-zF-Fre" secondAttribute="top" constant="8" id="containerTop"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="containerView" destination="Kk9-1N-RF5" id="containerOutlet"/>
+                        <outlet property="musicToggleButton" destination="musicToggleBtn" id="musicToggleOutlet"/>
+                        <outlet property="soundToggleButton" destination="soundToggleBtn" id="soundToggleOutlet"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Ief-a0-LHa" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="140" y="92"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="ic_exit" width="24" height="24"/>
+        <image name="ic_music" width="24" height="24"/>
+        <image name="ic_sound" width="24" height="24"/>
+        <image name="toggle_on" width="51" height="31"/>
+    </resources>
+</document>

@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24506" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24504"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Exit Confirmation View Controller-->
+        <scene sceneID="exitScene">
+            <objects>
+                <viewController storyboardIdentifier="ExitConfirmationViewController" id="exitVC" customClass="ExitConfirmationViewController" customModule="NeonBrush" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="exitRootView">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <!-- Container View - Dark Theme -->
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="exitContainer">
+                                <rect key="frame" x="32" y="296" width="329" height="260"/>
+                                <subviews>
+                                    <!-- Close Button (X) -->
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="closeBtn">
+                                        <rect key="frame" x="289" y="16" width="24" height="24"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="24" id="closeBtnW"/>
+                                            <constraint firstAttribute="height" constant="24" id="closeBtnH"/>
+                                        </constraints>
+                                        <fontDescription key="fontDescription" type="system" weight="medium" pointSize="20"/>
+                                        <color key="tintColor" red="0.6" green="0.6" blue="0.7" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                        <state key="normal" image="xmark" catalog="system"/>
+                                        <connections>
+                                            <action selector="closeButtonTapped:" destination="exitVC" eventType="touchUpInside" id="closeAction"/>
+                                        </connections>
+                                    </button>
+                                    
+                                    <!-- Exit Icon -->
+                                    <imageView contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ic_exit_dialog" translatesAutoresizingMaskIntoConstraints="NO" id="exitIconImg">
+                                        <rect key="frame" x="124" y="24" width="80" height="80"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="80" id="exitIconW"/>
+                                            <constraint firstAttribute="height" constant="80" id="exitIconH"/>
+                                        </constraints>
+                                    </imageView>
+                                    
+                                    <!-- Title Label -->
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Exit drawing?" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="titleLabel">
+                                        <rect key="frame" x="16" y="116" width="297" height="28"/>
+                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="24"/>
+                                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    
+                                    <!-- Subtitle Label -->
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Your progress might be lost." textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="subtitleLabel">
+                                        <rect key="frame" x="16" y="148" width="297" height="20"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                        <color key="textColor" red="0.6" green="0.6" blue="0.7" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    
+                                    <!-- Buttons Container -->
+                                    <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="buttonsStack">
+                                        <rect key="frame" x="16" y="188" width="297" height="48"/>
+                                        <subviews>
+                                            <!-- NO, STAY Button -->
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="stayBtn">
+                                                <rect key="frame" x="0" y="0" width="140" height="48"/>
+                                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <fontDescription key="fontDescription" type="system" weight="bold" pointSize="16"/>
+                                                <color key="tintColor" red="0.5" green="0.2" blue="0.7" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                <state key="normal" title="NO, STAY">
+                                                    <color key="titleColor" red="0.5" green="0.2" blue="0.7" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                </state>
+                                                <connections>
+                                                    <action selector="stayButtonTapped:" destination="exitVC" eventType="touchUpInside" id="stayAction"/>
+                                                </connections>
+                                            </button>
+                                            
+                                            <!-- YES, EXIT Button -->
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="exitBtn">
+                                                <rect key="frame" x="156" y="0" width="141" height="48"/>
+                                                <color key="backgroundColor" red="0.8" green="0.2" blue="0.5" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                <fontDescription key="fontDescription" type="system" weight="bold" pointSize="16"/>
+                                                <state key="normal" title="YES, EXIT">
+                                                    <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                </state>
+                                                <connections>
+                                                    <action selector="exitButtonTapped:" destination="exitVC" eventType="touchUpInside" id="exitAction"/>
+                                                </connections>
+                                            </button>
+                                        </subviews>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="48" id="buttonsStackH"/>
+                                        </constraints>
+                                    </stackView>
+                                </subviews>
+                                <color key="backgroundColor" red="0.06" green="0.05" blue="0.15" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <constraints>
+                                    <!-- Close Button -->
+                                    <constraint firstItem="closeBtn" firstAttribute="top" secondItem="exitContainer" secondAttribute="top" constant="16" id="closeBtnT"/>
+                                    <constraint firstItem="closeBtn" firstAttribute="trailing" secondItem="exitContainer" secondAttribute="trailing" constant="-16" id="closeBtnR"/>
+                                    
+                                    <!-- Exit Icon -->
+                                    <constraint firstItem="exitIconImg" firstAttribute="centerX" secondItem="exitContainer" secondAttribute="centerX" id="exitIconCX"/>
+                                    <constraint firstItem="exitIconImg" firstAttribute="top" secondItem="exitContainer" secondAttribute="top" constant="24" id="exitIconT"/>
+                                    
+                                    <!-- Title -->
+                                    <constraint firstItem="titleLabel" firstAttribute="top" secondItem="exitIconImg" secondAttribute="bottom" constant="12" id="titleT"/>
+                                    <constraint firstItem="titleLabel" firstAttribute="leading" secondItem="exitContainer" secondAttribute="leading" constant="16" id="titleL"/>
+                                    <constraint firstItem="titleLabel" firstAttribute="trailing" secondItem="exitContainer" secondAttribute="trailing" constant="-16" id="titleR"/>
+                                    
+                                    <!-- Subtitle -->
+                                    <constraint firstItem="subtitleLabel" firstAttribute="top" secondItem="titleLabel" secondAttribute="bottom" constant="4" id="subtitleT"/>
+                                    <constraint firstItem="subtitleLabel" firstAttribute="leading" secondItem="exitContainer" secondAttribute="leading" constant="16" id="subtitleL"/>
+                                    <constraint firstItem="subtitleLabel" firstAttribute="trailing" secondItem="exitContainer" secondAttribute="trailing" constant="-16" id="subtitleR"/>
+                                    
+                                    <!-- Buttons Stack -->
+                                    <constraint firstItem="buttonsStack" firstAttribute="top" secondItem="subtitleLabel" secondAttribute="bottom" constant="20" id="buttonsT"/>
+                                    <constraint firstItem="buttonsStack" firstAttribute="leading" secondItem="exitContainer" secondAttribute="leading" constant="16" id="buttonsL"/>
+                                    <constraint firstItem="buttonsStack" firstAttribute="trailing" secondItem="exitContainer" secondAttribute="trailing" constant="-16" id="buttonsR"/>
+                                    <constraint firstAttribute="bottom" secondItem="buttonsStack" secondAttribute="bottom" constant="24" id="containerB"/>
+                                </constraints>
+                            </view>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="exitSafeArea"/>
+                        <color key="backgroundColor" red="0" green="0" blue="0" alpha="0.6" colorSpace="custom" customColorSpace="sRGB"/>
+                        <constraints>
+                            <constraint firstItem="exitContainer" firstAttribute="centerX" secondItem="exitRootView" secondAttribute="centerX" id="containerCX"/>
+                            <constraint firstItem="exitContainer" firstAttribute="centerY" secondItem="exitRootView" secondAttribute="centerY" id="containerCY"/>
+                            <constraint firstItem="exitContainer" firstAttribute="leading" secondItem="exitRootView" secondAttribute="leading" constant="32" id="containerL"/>
+                            <constraint firstItem="exitContainer" firstAttribute="trailing" secondItem="exitRootView" secondAttribute="trailing" constant="-32" id="containerR"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="containerView" destination="exitContainer" id="containerOutlet"/>
+                        <outlet property="exitIconImageView" destination="exitIconImg" id="exitIconOutlet"/>
+                        <outlet property="stayButton" destination="stayBtn" id="stayBtnOutlet"/>
+                        <outlet property="exitButton" destination="exitBtn" id="exitBtnOutlet"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="exitFirstResponder" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="140" y="92"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="ic_exit_dialog" width="80" height="80"/>
+        <image name="xmark" catalog="system" width="128" height="128"/>
+    </resources>
+</document>
