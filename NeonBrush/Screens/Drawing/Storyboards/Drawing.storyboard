@@ -183,11 +183,17 @@
                                                 <rect key="frame" x="213" y="0.0" width="66" height="56"/>
                                                 <state key="normal" title="Button"/>
                                                 <buttonConfiguration key="configuration" style="plain" image="shape"/>
+                                                <connections>
+                                                    <action selector="symmetricButtonTapped:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="FQq-pe-8Qf"/>
+                                                </connections>
                                             </button>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Oky-fU-R9l">
                                                 <rect key="frame" x="284" y="0.0" width="66" height="56"/>
                                                 <state key="normal" title="Button"/>
                                                 <buttonConfiguration key="configuration" style="plain" image="video"/>
+                                                <connections>
+                                                    <action selector="videoButtonTapped:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="eBp-y6-O0z"/>
+                                                </connections>
                                             </button>
                                         </subviews>
                                     </stackView>
@@ -246,7 +252,7 @@
         <image name="shape" width="42" height="42"/>
         <image name="video" width="42" height="42"/>
         <systemColor name="systemPurpleColor">
-            <color red="0.79607843137254897" green="0.18823529411764706" blue="0.8784313725490196" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.68627450980000004" green="0.32156862749999998" blue="0.87058823529999996" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
     </resources>
 </document>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24506" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
-    <device id="iPad13_0rounded" orientation="portrait" layout="fullscreen" appearance="light"/>
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24504"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
@@ -12,26 +12,26 @@
             <objects>
                 <viewController storyboardIdentifier="BrushSelectorViewController" id="brushVC" customClass="BrushSelectorViewController" customModule="NeonBrush" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="brushRootView">
-                        <rect key="frame" x="0.0" y="0.0" width="1032" height="1376"/>
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="brushContainer">
-                                <rect key="frame" x="0.0" y="976" width="1032" height="400"/>
+                                <rect key="frame" x="0.0" y="452" width="393" height="400"/>
                                 <subviews>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" text="Brush" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="brushTitle">
-                                        <rect key="frame" x="0.0" y="16" width="1032" height="28"/>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Brush" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="brushTitle">
+                                        <rect key="frame" x="0.0" y="16" width="393" height="24"/>
                                         <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="20"/>
                                         <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <nil key="highlightedColor"/>
                                     </label>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" text="Random color" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="randomLabel">
-                                        <rect key="frame" x="24" y="60" width="105" height="24"/>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Random color" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="randomLabel">
+                                        <rect key="frame" x="24" y="56.000000000000007" width="105" height="19.333333333333336"/>
                                         <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="16"/>
                                         <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <nil key="highlightedColor"/>
                                     </label>
-                                    <button opaque="NO" contentMode="scaleAspectFit" ambiguous="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="randomToggleBtn">
-                                        <rect key="frame" x="957" y="56" width="51" height="31"/>
+                                    <button opaque="NO" contentMode="scaleAspectFit" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="randomToggleBtn">
+                                        <rect key="frame" x="318" y="50.333333333333314" width="51" height="31"/>
                                         <constraints>
                                             <constraint firstAttribute="height" constant="31" id="randomToggleH"/>
                                             <constraint firstAttribute="width" constant="51" id="randomToggleW"/>
@@ -42,7 +42,7 @@
                                         </connections>
                                     </button>
                                     <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="brushCollectionView">
-                                        <rect key="frame" x="16" y="100" width="1000" height="220"/>
+                                        <rect key="frame" x="16" y="91.333333333333371" width="361" height="220"/>
                                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <constraints>
                                             <constraint firstAttribute="height" constant="220" id="collectionH"/>
@@ -82,10 +82,10 @@
                                         </connections>
                                     </collectionView>
                                     <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="brushButtonsStack">
-                                        <rect key="frame" x="24" y="336" width="984" height="48"/>
+                                        <rect key="frame" x="24" y="336" width="345" height="48"/>
                                         <subviews>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="cancelBtn">
-                                                <rect key="frame" x="0.0" y="0.0" width="484" height="48"/>
+                                                <rect key="frame" x="0.0" y="0.0" width="164.66666666666666" height="48"/>
                                                 <color key="backgroundColor" red="0.29999999999999999" green="0.28000000000000003" blue="0.40000000000000002" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="16"/>
                                                 <state key="normal" title="Cancel">
@@ -96,7 +96,7 @@
                                                 </connections>
                                             </button>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="okBtn">
-                                                <rect key="frame" x="500" y="0.0" width="484" height="48"/>
+                                                <rect key="frame" x="180.66666666666663" y="0.0" width="164.33333333333337" height="48"/>
                                                 <color key="backgroundColor" red="0.59999999999999998" green="0.29999999999999999" blue="0.90000000000000002" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="16"/>
                                                 <state key="normal" title="OK">
@@ -116,19 +116,18 @@
                                 <constraints>
                                     <constraint firstItem="brushButtonsStack" firstAttribute="leading" secondItem="brushContainer" secondAttribute="leading" constant="24" id="buttonsL"/>
                                     <constraint firstItem="brushButtonsStack" firstAttribute="trailing" secondItem="brushContainer" secondAttribute="trailing" constant="-24" id="buttonsR"/>
-                                    <constraint firstItem="brushButtonsStack" firstAttribute="top" secondItem="brushCollectionView" secondAttribute="bottom" constant="16" id="buttonsT"/>
                                     <constraint firstItem="brushCollectionView" firstAttribute="leading" secondItem="brushContainer" secondAttribute="leading" constant="16" id="collectionL"/>
                                     <constraint firstItem="brushCollectionView" firstAttribute="trailing" secondItem="brushContainer" secondAttribute="trailing" constant="-16" id="collectionR"/>
                                     <constraint firstItem="brushCollectionView" firstAttribute="top" secondItem="randomLabel" secondAttribute="bottom" constant="16" id="collectionT"/>
                                     <constraint firstAttribute="bottom" secondItem="brushButtonsStack" secondAttribute="bottom" constant="16" id="containerB"/>
                                     <constraint firstAttribute="height" constant="400" id="containerH"/>
                                     <constraint firstItem="randomLabel" firstAttribute="leading" secondItem="brushContainer" secondAttribute="leading" constant="24" id="randomLabelL"/>
-                                    <constraint firstItem="randomLabel" firstAttribute="top" secondItem="brushTitle" secondAttribute="bottom" constant="16" id="randomLabelT"/>
                                     <constraint firstItem="randomToggleBtn" firstAttribute="centerY" secondItem="randomLabel" secondAttribute="centerY" id="randomToggleCY"/>
                                     <constraint firstItem="randomToggleBtn" firstAttribute="trailing" secondItem="brushContainer" secondAttribute="trailing" constant="-24" id="randomToggleR"/>
                                     <constraint firstItem="brushTitle" firstAttribute="leading" secondItem="brushContainer" secondAttribute="leading" id="titleL"/>
                                     <constraint firstItem="brushTitle" firstAttribute="trailing" secondItem="brushContainer" secondAttribute="trailing" id="titleR"/>
                                     <constraint firstItem="brushTitle" firstAttribute="top" secondItem="brushContainer" secondAttribute="top" constant="16" id="titleT"/>
+                                    <constraint firstItem="randomLabel" firstAttribute="top" secondItem="brushTitle" secondAttribute="bottom" constant="16" id="wt7-yD-Lk1"/>
                                 </constraints>
                             </view>
                         </subviews>
@@ -154,6 +153,6 @@
         </scene>
     </scenes>
     <resources>
-        <image name="toggle_on" width="59" height="34"/>
+        <image name="toggle_on" width="59" height="33.666667938232422"/>
     </resources>
 </document>

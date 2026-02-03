@@ -25,13 +25,11 @@ class CanvasView: UIView {
     var isEraser: Bool = false
     var currentBrushType: BrushType = .neon
     var isRandomColor: Bool = true
-    
-    // Biến này để internal (bỏ private) để Extension Touch truy cập được
+    var symmetricType: SymmetricType = .none
     var currentPoints: [CGPoint] = []
     
-    // --- 4. TRANSFORM INFO (Quan trọng cho zoom!) ---
-    var contentViewFrame: CGRect = .zero // Frame của ContentView (đang zoom)
-    var zoomScale: CGFloat = 1.0 // Zoom scale hiện tại
+    var contentViewFrame: CGRect = .zero
+    var zoomScale: CGFloat = 1.0
     
     // --- 5. Reference đến ScrollView để forward gesture ---
     weak var scrollViewForZoom: UIScrollView?

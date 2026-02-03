@@ -101,7 +101,7 @@
                                         <rect key="frame" x="0.0" y="135" width="353" height="120"/>
                                         <subviews>
                                             <view clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="nxo-rQ-7fs">
-                                                <rect key="frame" x="20" y="15" width="72" height="90"/>
+                                                <rect key="frame" x="23" y="15" width="72" height="90"/>
                                                 <subviews>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="4:5" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="EoL-SU-VzR">
                                                         <rect key="frame" x="20.666666666666664" y="34" width="31" height="22"/>
@@ -126,7 +126,7 @@
                                                 </userDefinedRuntimeAttributes>
                                             </view>
                                             <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="2hh-Eu-rNz">
-                                                <rect key="frame" x="121" y="41.666666666666686" width="154" height="36.666666666666657"/>
+                                                <rect key="frame" x="124" y="41.666666666666686" width="154" height="36.666666666666657"/>
                                                 <subviews>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="For Instagram Feed" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="wZ3-yF-dqs">
                                                         <rect key="frame" x="0.0" y="0.0" width="154" height="20.333333333333332"/>
@@ -162,7 +162,7 @@
                                             <constraint firstItem="2hh-Eu-rNz" firstAttribute="leading" secondItem="nxo-rQ-7fs" secondAttribute="trailing" constant="29" id="C9d-h9-3CF"/>
                                             <constraint firstItem="2hh-Eu-rNz" firstAttribute="centerY" secondItem="Xtr-eN-hct" secondAttribute="centerY" id="e4S-ZO-gBd"/>
                                             <constraint firstItem="1eD-ly-qlH" firstAttribute="centerY" secondItem="Xtr-eN-hct" secondAttribute="centerY" id="iKs-fh-bqe"/>
-                                            <constraint firstItem="nxo-rQ-7fs" firstAttribute="leading" secondItem="Xtr-eN-hct" secondAttribute="leading" constant="20" id="lwW-Qx-PRM"/>
+                                            <constraint firstItem="nxo-rQ-7fs" firstAttribute="leading" secondItem="Xtr-eN-hct" secondAttribute="leading" constant="23" id="lwW-Qx-PRM"/>
                                             <constraint firstItem="nxo-rQ-7fs" firstAttribute="top" secondItem="Xtr-eN-hct" secondAttribute="top" constant="15" id="wuH-jO-McF"/>
                                         </constraints>
                                         <userDefinedRuntimeAttributes>
@@ -175,7 +175,7 @@
                                         <rect key="frame" x="0.0" y="270" width="353" height="120"/>
                                         <subviews>
                                             <view clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="JXZ-rS-PWD">
-                                                <rect key="frame" x="24.999999999999996" y="15" width="50.666666666666657" height="90"/>
+                                                <rect key="frame" x="27.999999999999996" y="15" width="50.666666666666657" height="90"/>
                                                 <subviews>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="9:16" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="4tz-fW-bJf">
                                                         <rect key="frame" x="7.6666666666666643" y="34" width="35" height="22"/>
@@ -200,7 +200,7 @@
                                                 </userDefinedRuntimeAttributes>
                                             </view>
                                             <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="5FT-cb-TFj">
-                                                <rect key="frame" x="121" y="41.666666666666686" width="168" height="36.666666666666657"/>
+                                                <rect key="frame" x="124" y="41.666666666666686" width="168" height="36.666666666666657"/>
                                                 <subviews>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="For Stories and Reels" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="BSL-cu-9aO">
                                                         <rect key="frame" x="0.0" y="0.0" width="168" height="20.333333333333332"/>
@@ -229,7 +229,7 @@
                                         </subviews>
                                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                         <constraints>
-                                            <constraint firstItem="JXZ-rS-PWD" firstAttribute="leading" secondItem="dfR-CF-ByV" secondAttribute="leading" constant="25" id="5ks-O4-gvz"/>
+                                            <constraint firstItem="JXZ-rS-PWD" firstAttribute="leading" secondItem="dfR-CF-ByV" secondAttribute="leading" constant="28" id="5ks-O4-gvz"/>
                                             <constraint firstItem="03C-2y-c4b" firstAttribute="centerY" secondItem="dfR-CF-ByV" secondAttribute="centerY" id="O3D-Ad-MAo"/>
                                             <constraint firstItem="5FT-cb-TFj" firstAttribute="centerY" secondItem="dfR-CF-ByV" secondAttribute="centerY" id="W17-wM-BNT"/>
                                             <constraint firstItem="JXZ-rS-PWD" firstAttribute="top" secondItem="dfR-CF-ByV" secondAttribute="top" constant="15" id="bNd-3l-YOL"/>

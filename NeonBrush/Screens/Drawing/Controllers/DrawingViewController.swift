@@ -35,8 +35,10 @@ class DrawingViewController: UIViewController {
     private var hasSetupCanvasSize = false
     
     var viewModel: DrawingViewModel!
+    weak var coordinator: AppCoordinator?
     var currentResizableView: ResizableContainerView?
     var canvasRatio: CGFloat = 1.0 // Mặc định là 1:1 (Vuông)
+    var selectedSymmetric: SymmetricType = .none // Loại nét vẽ đối xứng
     
     override func viewDidLoad() {
             super.viewDidLoad()
@@ -355,6 +357,82 @@ extension DrawingViewController: UIGestureRecognizerDelegate {
             return false
         }
         return true
+    }
+    
+    // MARK: - Symmetric Selector
+    @IBAction func symmetricButtonTapped(_ sender: UIButton) {
+        showSymmetricSelector()
+    }
+    
+    // MARK: - Video Export
+    @IBAction func videoButtonTapped(_ sender: UIButton) {
+        print("🎬 Video button tapped")
+        
+        // Kiểm tra có nét vẽ không
+        guard !canvasView.strokes.isEmpty else {
+            showAlert(title: "No Drawing", message: "Please draw something first before creating a video.")
+            return
+        }
+        
+        // Hiện loading indicator
+        let loadingAlert = UIAlertController(title: "Generating Video", message: "Please wait...", preferredStyle: .alert)
+        present(loadingAlert, animated: true)
+        
+        // Tạo video từ strokes
+        let canvasSize = contentView.bounds.size
+        let bgImage = backgroundImageView.image
+        
+        VideoGenerator.generateVideo(
+            strokes: canvasView.strokes,
+            canvasSize: canvasSize,
+            backgroundColor: .clear,
+            backgroundImage: bgImage,
+            fps: 30,
+            speedMultiplier: 2.0
+        ) { [weak self] result in
+            loadingAlert.dismiss(animated: true) {
+                switch result {
+                case .success(let videoURL):
+                    print("✅ Video generated: \(videoURL)")
+                    self?.showReviewVideo(videoURL: videoURL, canvasSize: canvasSize)
+                    
+                case .failure(let error):
+                    print("❌ Video generation failed: \(error)")
+                    self?.showAlert(title: "Error", message: "Failed to generate video: \(error.localizedDescription)")
+                }
+            }
+        }
+    }
+    
+    private func showReviewVideo(videoURL: URL, canvasSize: CGSize) {
+        // Gọi coordinator để chuyển sang ReviewVideoViewController
+        coordinator?.showReviewVideo(videoURL: videoURL, canvasSize: canvasSize, canvasRatio: canvasRatio)
+    }
+    
+    private func showAlert(title: String, message: String) {
+        let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "OK", style: .default))
+        present(alert, animated: true)
+    }
+    
+    private func showSymmetricSelector() {
+        let storyboard = UIStoryboard(name: "SymmetricSelector", bundle: nil)
+        guard let vc = storyboard.instantiateViewController(withIdentifier: "SymmetricSelectorViewController") as? SymmetricSelectorViewController else {
+            print("❌ Cannot find SymmetricSelectorViewController")
+            return
+        }
+        
+        vc.selectedSymmetric = selectedSymmetric
+        vc.modalPresentationStyle = .overFullScreen
+        vc.modalTransitionStyle = .crossDissolve
+        
+        vc.onSymmetricSelected = { [weak self] selectedType in
+            self?.selectedSymmetric = selectedType
+            self?.canvasView.symmetricType = selectedType
+            print("✅ Selected symmetric type: \(selectedType.displayName)")
+        }
+        
+        present(vc, animated: true)
     }
 }
 

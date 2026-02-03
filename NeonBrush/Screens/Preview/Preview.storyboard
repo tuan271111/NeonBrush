@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24506" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
-    <device id="iPad13_0rounded" orientation="portrait" layout="fullscreen" appearance="light"/>
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24504"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
-        <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
@@ -13,47 +12,73 @@
             <objects>
                 <viewController storyboardIdentifier="PreviewViewController" id="Y6W-OH-hqX" customClass="PreviewViewController" customModule="NeonBrush" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="5EZ-qb-Rvc">
-                        <rect key="frame" x="0.0" y="0.0" width="1032" height="1376"/>
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="dA8-Ii-MsR">
-                                <rect key="frame" x="0.0" y="0.0" width="1032" height="1376"/>
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="711.66666666666663"/>
                             </imageView>
-                            <stackView opaque="NO" contentMode="scaleToFill" spacing="150" translatesAutoresizingMaskIntoConstraints="NO" id="FIv-GH-k1H">
-                                <rect key="frame" x="392" y="1247" width="248" height="34"/>
+                            <stackView opaque="NO" contentMode="scaleToFill" spacing="13" translatesAutoresizingMaskIntoConstraints="NO" id="FIv-GH-k1H">
+                                <rect key="frame" x="115.66666666666667" y="737.66666666666663" width="161.66666666666663" height="64.333333333333371"/>
                                 <subviews>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="490-ge-JL6">
-                                        <rect key="frame" x="0.0" y="0.0" width="50" height="34"/>
+                                        <rect key="frame" x="0.0" y="0.0" width="74.333333333333329" height="64.333333333333329"/>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <state key="normal" title="Button"/>
-                                        <buttonConfiguration key="configuration" style="tinted" image="arrow.left.circle.fill" catalog="system"/>
+                                        <buttonConfiguration key="configuration" style="plain" image="ic_back_drawing"/>
                                         <connections>
                                             <action selector="backButtonTapped:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="c9m-KL-GOI"/>
                                         </connections>
                                     </button>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="a8e-G0-Lbi">
-                                        <rect key="frame" x="200" y="0.0" width="48" height="34"/>
+                                        <rect key="frame" x="87.333333333333343" y="0.0" width="74.333333333333343" height="64.333333333333329"/>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <state key="normal" title="Button"/>
-                                        <buttonConfiguration key="configuration" style="tinted" image="square.and.arrow.up.fill" catalog="system"/>
+                                        <buttonConfiguration key="configuration" style="plain" image="ic_share"/>
                                         <connections>
                                             <action selector="shareButtonTapped:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="9ky-mK-hML"/>
                                         </connections>
                                     </button>
                                 </subviews>
                             </stackView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Result" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="RCq-XD-ILS">
+                                <rect key="frame" x="173" y="65" width="47.333333333333343" height="20.333333333333329"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="wUD-QI-i4W">
+                                <rect key="frame" x="337" y="56" width="40" height="40"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="40" id="gOF-uu-VUD"/>
+                                    <constraint firstAttribute="width" constant="40" id="lU3-a0-nvC"/>
+                                </constraints>
+                                <color key="tintColor" red="0.68627450980000004" green="0.32156862749999998" blue="0.87058823529999996" alpha="0.70345510563380287" colorSpace="custom" customColorSpace="sRGB"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="plain" image="ic_home"/>
+                                <connections>
+                                    <action selector="backButtonHomeTapped:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="2NP-Ox-2TF"/>
+                                </connections>
+                            </button>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="vDu-zF-Fre"/>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <constraints>
                             <constraint firstItem="dA8-Ii-MsR" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" id="3OJ-n7-Xs7"/>
-                            <constraint firstAttribute="bottom" secondItem="dA8-Ii-MsR" secondAttribute="bottom" id="BEt-xc-bAV"/>
                             <constraint firstItem="dA8-Ii-MsR" firstAttribute="top" secondItem="5EZ-qb-Rvc" secondAttribute="top" id="CE2-Dg-Bgj"/>
-                            <constraint firstItem="vDu-zF-Fre" firstAttribute="bottom" secondItem="FIv-GH-k1H" secondAttribute="bottom" constant="50" id="PBs-Zq-BDy"/>
+                            <constraint firstItem="RCq-XD-ILS" firstAttribute="top" secondItem="5EZ-qb-Rvc" secondAttribute="top" constant="65" id="L6B-zW-zjD"/>
+                            <constraint firstAttribute="bottom" secondItem="FIv-GH-k1H" secondAttribute="bottom" constant="50" id="PBs-Zq-BDy"/>
                             <constraint firstItem="dA8-Ii-MsR" firstAttribute="trailing" secondItem="vDu-zF-Fre" secondAttribute="trailing" id="Twf-Pv-e3A"/>
+                            <constraint firstItem="wUD-QI-i4W" firstAttribute="top" secondItem="5EZ-qb-Rvc" secondAttribute="top" constant="56" id="Zqz-IF-1vE"/>
+                            <constraint firstItem="FIv-GH-k1H" firstAttribute="top" secondItem="dA8-Ii-MsR" secondAttribute="bottom" constant="26" id="chd-d8-FUg"/>
+                            <constraint firstAttribute="trailing" secondItem="wUD-QI-i4W" secondAttribute="trailing" constant="16" id="fam-BQ-ip0"/>
+                            <constraint firstItem="RCq-XD-ILS" firstAttribute="centerX" secondItem="5EZ-qb-Rvc" secondAttribute="centerX" id="rK1-9B-02a"/>
                             <constraint firstItem="FIv-GH-k1H" firstAttribute="centerX" secondItem="5EZ-qb-Rvc" secondAttribute="centerX" id="z5B-4j-yx0"/>
                         </constraints>
                     </view>
                     <connections>
                         <outlet property="imageView" destination="dA8-Ii-MsR" id="Nf8-QR-7AK"/>
+                        <outlet property="titleLabel" destination="RCq-XD-ILS" id="yIY-ab-647"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Ief-a0-LHa" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -62,10 +87,8 @@
         </scene>
     </scenes>
     <resources>
-        <image name="arrow.left.circle.fill" catalog="system" width="128" height="123"/>
-        <image name="square.and.arrow.up.fill" catalog="system" width="117" height="128"/>
-        <systemColor name="systemBackgroundColor">
-            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-        </systemColor>
+        <image name="ic_back_drawing" width="50.333332061767578" height="50.333332061767578"/>
+        <image name="ic_home" width="40" height="40"/>
+        <image name="ic_share" width="50.333332061767578" height="50.333332061767578"/>
     </resources>
 </document>

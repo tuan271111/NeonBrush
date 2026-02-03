@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24506" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24504"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Review Video View Controller-->
+        <scene sceneID="s0d-6b-0kx">
+            <objects>
+                <viewController storyboardIdentifier="ReviewVideoViewController" id="Y6W-OH-hqX" customClass="ReviewVideoViewController" customModule="NeonBrush" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="5EZ-qb-Rvc">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="2gA-Ry-gZ8">
+                                <rect key="frame" x="40" y="138" width="150" height="50"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="50" id="h1-play"/>
+                                    <constraint firstAttribute="width" constant="150" id="w1-play"/>
+                                </constraints>
+                                <state key="normal" image="ic_preview"/>
+                                <state key="selected" image="ic_pause"/>
+                                <connections>
+                                    <action selector="playPauseButtonTapped:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="V2f-Ni-dNM"/>
+                                </connections>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="e8M-Ta-pZk">
+                                <rect key="frame" x="203" y="138" width="150" height="50"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="50" id="h2-down"/>
+                                    <constraint firstAttribute="width" constant="150" id="w2-down"/>
+                                </constraints>
+                                <state key="normal" image="ic_dowload"/>
+                                <connections>
+                                    <action selector="downloadButtonTapped:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="W6J-e9-DhK"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="vDu-zF-Fre"/>
+                        <color key="backgroundColor" red="0.080000000000000002" green="0.01" blue="0.14999999999999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <constraints>
+                            <constraint firstItem="2gA-Ry-gZ8" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" constant="40" id="lead-play"/>
+                            <constraint firstItem="e8M-Ta-pZk" firstAttribute="top" secondItem="vDu-zF-Fre" secondAttribute="top" constant="20" id="top-down"/>
+                            <constraint firstItem="2gA-Ry-gZ8" firstAttribute="top" secondItem="vDu-zF-Fre" secondAttribute="top" constant="20" id="top-play"/>
+                            <constraint firstItem="e8M-Ta-pZk" firstAttribute="trailing" secondItem="vDu-zF-Fre" secondAttribute="trailing" constant="-40" id="trail-down"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="downloadButton" destination="e8M-Ta-pZk" id="GCa-LG-gSw"/>
+                        <outlet property="playPauseButton" destination="2gA-Ry-gZ8" id="Mt7-4c-DLV"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Ief-a0-LHa" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="139" y="131"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="ic_dowload" width="115" height="48"/>
+        <image name="ic_pause" width="115" height="36"/>
+        <image name="ic_preview" width="115" height="48"/>
+    </resources>
+</document>

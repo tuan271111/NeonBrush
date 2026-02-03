@@ -18,16 +18,21 @@ extension CanvasView {
             drawStrokeLogic(context, stroke: stroke)
         }
         
-        // 2. Vẽ nét đang vẽ dở (Preview)
+        // 2. Vẽ nét đang vẽ dở (Preview) - bao gồm các nét đối xứng
         if !currentPoints.isEmpty {
             let previewStroke = Stroke(
                 points: currentPoints,
                 color: isEraser ? .clear : strokeColor,
                 width: strokeWidth,
                 isEraser: false,
-                brushType: currentBrushType // <-- Quan trọng: lấy cọ hiện tại
+                brushType: currentBrushType
             )
             drawStrokeLogic(context, stroke: previewStroke)
+            
+            // Vẽ preview các nét đối xứng
+            if symmetricType != .none {
+                drawSymmetricPreview(context, points: currentPoints)
+            }
         }
     }
     
@@ -150,5 +155,112 @@ extension CanvasView {
                 context.fillEllipse(in: rect)
             }
         }
+    }
+    
+    // 5. Vẽ preview các nét đối xứng real-time
+    private func drawSymmetricPreview(_ context: CGContext, points: [CGPoint]) {
+        let segmentCount = symmetricType.segmentCount
+        
+        // Tạo mảng điểm cho mỗi segment
+        var segmentPoints: [[CGPoint]] = Array(repeating: [], count: segmentCount)
+        
+        // Tính các điểm đối xứng cho mỗi điểm
+        for point in points {
+            let mirrorPoints = getMirrorPoints(for: point)
+            for (index, mirrorPoint) in mirrorPoints.enumerated() {
+                if index < segmentCount {
+                    segmentPoints[index].append(mirrorPoint)
+                }
+            }
+        }
+        
+        // Vẽ các stroke đối xứng (bỏ segment 0 vì đã vẽ ở trên)
+        for i in 1..<segmentCount {
+            if !segmentPoints[i].isEmpty {
+                let symmetricStroke = Stroke(
+                    points: segmentPoints[i],
+                    color: strokeColor,
+                    width: strokeWidth,
+                    isEraser: false,
+                    brushType: currentBrushType
+                )
+                drawStrokeLogic(context, stroke: symmetricStroke)
+            }
+        }
+    }
+    
+    // Helper: Tính các điểm đối xứng (copy từ CanvasView+Touch.swift)
+    private func getMirrorPoints(for point: CGPoint) -> [CGPoint] {
+        let centerX = bounds.width / 2
+        let centerY = bounds.height / 2
+        
+        switch symmetricType {
+        case .none:
+            return [point]
+            
+        case .horizontal:
+            let mirrorY = 2 * centerY - point.y
+            return [point, CGPoint(x: point.x, y: mirrorY)]
+            
+        case .vertical:
+            let mirrorX = 2 * centerX - point.x
+            return [point, CGPoint(x: mirrorX, y: point.y)]
+            
+        case .diagonal2:
+            let mirrorX = 2 * centerX - point.x
+            let mirrorY = 2 * centerY - point.y
+            return [
+                point,
+                CGPoint(x: mirrorX, y: point.y),
+                CGPoint(x: point.x, y: mirrorY),
+                CGPoint(x: mirrorX, y: mirrorY)
+            ]
+            
+        case .cross:
+            let dx = point.x - centerX
+            let dy = point.y - centerY
+            return [
+                point,
+                CGPoint(x: centerX - dx, y: centerY + dy),
+                CGPoint(x: centerX + dy, y: centerY + dx),
+                CGPoint(x: centerX - dy, y: centerY - dx)
+            ]
+            
+        case .lines3:
+            return getRotationalMirrorPoints(for: point, segments: 6)
+            
+        case .lines4:
+            return getRotationalMirrorPoints(for: point, segments: 8)
+            
+        case .circular6:
+            return getRotationalMirrorPoints(for: point, segments: 12)
+            
+        case .circular12:
+            return getRotationalMirrorPoints(for: point, segments: 24)
+        }
+    }
+    
+    private func getRotationalMirrorPoints(for point: CGPoint, segments: Int) -> [CGPoint] {
+        let centerX = bounds.width / 2
+        let centerY = bounds.height / 2
+        
+        let dx = point.x - centerX
+        let dy = point.y - centerY
+        
+        var points: [CGPoint] = []
+        let angleStep = 2 * .pi / CGFloat(segments)
+        
+        for i in 0..<segments {
+            let angle = angleStep * CGFloat(i)
+            let cosAngle = cos(angle)
+            let sinAngle = sin(angle)
+            
+            let rotatedX = centerX + dx * cosAngle - dy * sinAngle
+            let rotatedY = centerY + dx * sinAngle + dy * cosAngle
+            
+            points.append(CGPoint(x: rotatedX, y: rotatedY))
+        }
+        
+        return points
     }
 }

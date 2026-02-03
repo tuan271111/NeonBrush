@@ -129,6 +129,7 @@ class AppCoordinator {
         
         // 4. INJECTION (Quan trọng nhất): Nhét ViewModel vào ViewController
         drawingVC.viewModel = viewModel
+        drawingVC.coordinator = self
         drawingVC.canvasRatio = ratio
         
         // 5. Đẩy màn hình
@@ -145,8 +146,25 @@ class AppCoordinator {
         // Truyền dữ liệu (Pass Data)
         previewVC.imageURL = url
         
+        print("✅ AppCoordinator: Coordinator set to PreviewVC, value: \(self)")
+        
         // Push màn hình Preview đè lên màn Drawing
         navigationController.pushViewController(previewVC, animated: true)
+    }
+    
+    // MARK: - Review Video
+    func showReviewVideo(videoURL: URL, canvasSize: CGSize, canvasRatio: CGFloat) {
+        let storyboard = UIStoryboard(name: "VideoReview", bundle: nil)
+        guard let vc = storyboard.instantiateViewController(withIdentifier: "ReviewVideoViewController") as? ReviewVideoViewController else {
+            print("❌ Cannot find ReviewVideoViewController")
+            return
+        }
+        
+        vc.videoURL = videoURL
+        vc.canvasSize = canvasSize
+        vc.canvasRatio = canvasRatio
+        
+        navigationController.pushViewController(vc, animated: true)
     }
     
     
@@ -236,5 +254,25 @@ class AppCoordinator {
                 showTemplates(ratio: ratio)
             }
         }
+    
+    // MARK: - Navigation Helper
+//    func popToHome() {
+//        print("🏠 AppCoordinator: popToHome() called")
+//        
+//        // Reset navigation stack về màn Home
+//        let storyboard = UIStoryboard(name: "Home", bundle: nil)
+//        guard let homeVC = storyboard.instantiateViewController(withIdentifier: "HomeViewController") as? HomeViewController else {
+//            print("❌ ERROR: Cannot find HomeViewController in storyboard")
+//            return
+//        }
+//        
+//        let viewModel = HomeViewModel()
+//        homeVC.viewModel = viewModel
+//        homeVC.coordinator = self
+//        
+//        print("✅ AppCoordinator: Setting HomeVC as root")
+//        
+//        // Set lại navigation stack với HomeVC là root
+//        navigationController.setViewControllers([homeVC], animated: true)
+//    }
 }
-

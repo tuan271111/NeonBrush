@@ -76,8 +76,6 @@ extension DrawingViewController: UIColorPickerViewControllerDelegate, UICollecti
             canvasView.strokeWidth = 10.0          // Nét to để dễ xóa
             canvasView.currentBrushType = .neon    // Loại cọ (chúng ta sẽ tắt glow cho màu đen sau)
     }
-    
-    
     // MARK: - COLOR PICKER DELEGATE
     func colorPickerViewControllerDidSelectColor(_ viewController: UIColorPickerViewController) {
         updateColorLogic(color: viewController.selectedColor)
